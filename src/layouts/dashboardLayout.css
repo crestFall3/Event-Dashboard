@@ -1,0 +1,14 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  flex: 1;
+  background: #0f0f0f;
+  color: white;
+}
+
+.dashboard-content {
+  padding: 2rem;
+}

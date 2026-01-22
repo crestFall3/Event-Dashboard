@@ -1,0 +1,62 @@
+.sidebar {
+  width: 260px;
+  background: #080808;
+  color: white;
+  height: 100vh;
+  padding: 2rem 1.25rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 3rem;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to bottom right, #fff, var(--text-muted));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Redesigned Hover: Slide-in background and text brighten */
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: white;
+  padding-left: 1.25rem; /* Subtle "push" effect */
+}
+
+.sidebar-nav a.active {
+  background: var(--accent-glow);
+  color: var(--accent);
+  border: 1px solid rgba(0, 112, 243, 0.2);
+}
+
+.sidebar-nav a.active::before {
+  content: "";
+  position: absolute;
+  left: -1.25rem;
+  top: 20%;
+  height: 60%;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 4px 0 10px var(--accent-glow);
+}
