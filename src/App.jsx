@@ -6,13 +6,15 @@ import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import Payments from "./pages/Payments";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Signup from "./pages/SignUp";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
-
+        <Route path="/signup" element={<Signup />} />
+        
         <Route
           element={
             <ProtectedRoute>

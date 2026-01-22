@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../pages/events.css";
 import Modal from "./Modal";
 
@@ -39,14 +39,27 @@ export default function EventModal({
 }) {
     if (!isOpen) return null;
 
-    // create a state with initial data with empty values. What does || mean again?
-    const [formData, setFormData] = useState(
-        initialData || {
-            name: "",
-            date: "",
-            ticketsSold: 0,
-            status: "Active",
-        });
+    const [formData, setFormData] = useState({
+        name: "",
+        date: "",
+        ticketsSold: "",
+        status: "Active",
+    });
+
+    // SYNC STATE: This runs whenever initialData changes
+    // If initialData exists, we fill the form. If not, we reset it.
+    useEffect(() => {
+        if (initialData) {
+            setFormData(initialData);
+        } else {
+            setFormData({
+                name: "",
+                date: "",
+                ticketsSold: "",
+                status: "Active",
+            });
+        }
+    }, [initialData, isOpen]);
 
     // handleChange targets the name and value attributes of a line, make a new object that updates the key that matches the "name"
     const handleChange = (e) => {
@@ -57,19 +70,24 @@ export default function EventModal({
     const handleSubmit = (e) => {
         e.preventDefault()
         onSave(formData);
+        onSave({
+            ...formData,
+            ticketsSold: Number(formData.ticketsSold)
+        })
         onClose();
     }
     return (
-        <Modal isOpen={isOpen} onClose={onClose}>
-            <h2>{initialData ? "Edit Event" : "Add New Event"}</h2>
+        <Modal isOpen={isOpen} onClose={onClose} className="event-modal">
+            <h2 className="event-modal-title">{initialData ? "Edit Event" : "Add New Event"}</h2>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="event-modal-form">
                 <input type="text"
                     name="name"
                     placeholder="Event name"
                     value={formData.name}
                     onChange={handleChange}
                     required
+                    className="event-modal-input"
                 />
 
                 <input
@@ -78,6 +96,7 @@ export default function EventModal({
                     value={formData.date}
                     onChange={handleChange}
                     required
+                    className="event-modal-input"
                 />
                 <input type="number"
                     name="ticketsSold"
@@ -85,19 +104,23 @@ export default function EventModal({
                     value={formData.ticketsSold}
                     onChange={handleChange}
                     required
+                    className="event-modal-input"
                 />
 
                 <select name="status"
                     value={formData.status}
                     onChange={handleChange}
+                    className="event-modal-input"
                 >
-                    <option>Active</option>
-                    <option>Inactive</option>
+                    <option value={"Active"}>Active</option>
+                    <option value={"Inactive"}>Inactive</option>
                 </select>
 
-                <div className="modal-actions">
-                    <button type="submit">Save</button>
-                    <button onClick={onClose}>Cancel</button>
+                <div className="event-modal-actions">
+                    <button type="submit" className="event-modal-save-btn">
+                        {initialData ? "Update Event" : "Create Event"}
+                    </button>
+                    <button onClick={onClose} className="event-modal-cancel-btn">Cancel</button>
                 </div>
             </form>
         </Modal>

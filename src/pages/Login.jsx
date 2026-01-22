@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "./login.css"
 export default function Login() {
     const navigate = useNavigate();
@@ -7,42 +7,53 @@ export default function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("")
 
-    const handleSubmit = (e) => {
+    const handleLogin = (e) => {
         e.preventDefault();
 
-        // Fake credential check
-        if (email==="ewajenrola@gmail.com" && password==="classic") {
-            localStorage.setItem("auth", "true");
-            navigate("/", {replace: true});
-        } else{
-            setError("Invalid email or password");
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const user = users.find(
+            (u) => u.email === email && u.password === password
+        );
+
+        if (!user) {
+            setError("Invalid credentials");
+            return;
         }
-    }
+
+        localStorage.setItem("auth", "true");
+        localStorage.setItem("userProfile", JSON.stringify(user));
+        navigate("/");
+    };
 
     return (
         <div className="login-page">
             <h2>Login</h2>
 
-            <form onSubmit={handleSubmit}>
-                <input 
+            <form onSubmit={handleLogin}>
+                <input
                     type="email"
                     placeholder="Email"
                     value={email}
-                    onChange={(e) => {setEmail(e.target.value)}}
+                    onChange={(e) => { setEmail(e.target.value) }}
                     required
                 />
 
-                <input 
+                <input
                     type="password"
                     placeholder="Password"
                     value={password}
-                    onChange={(e) => {setPassword(e.target.value)}}
+                    onChange={(e) => { setPassword(e.target.value) }}
                     required
                 />
 
-                {error && <p className="error">{error}</p>}   
+                {error && <p className="error">{error}</p>}
 
                 <button type="submit">Sign in</button>
+                <p>
+                    Don't have an account? <Link to="/signup">Sign up</Link>
+                </p>
+
             </form>
         </div>
     )

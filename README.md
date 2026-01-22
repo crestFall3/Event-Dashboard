@@ -168,7 +168,7 @@ The project uses a component-scoped CSS approach where each component has its ow
 - Export event data to CSV/PDF
 - Event calendar view
 - Multi-language support
-- Dark mode theme
+- Light mode theme
 
 ## License
 
@@ -185,16 +185,3 @@ Created as part of a web development learning project.
 ---
 
 For questions or support, please open an issue in the repository.
-
-## Future Improvements
-
-The following features are planned for future enhancements:
-
-- Backend API integration for persistent data storage
-- User authentication with JWT tokens
-- Real-time event notifications
-- Advanced event filtering and search
-- Export event data to CSV/PDF
-- Event calendar view
-- Multi-language support
-- Light mode theme

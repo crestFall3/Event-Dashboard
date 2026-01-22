@@ -130,7 +130,7 @@ export default function Events() {
                     setEditingEvent(null);
                 }}
                 onSave={handleSave}
-                editingEvent={editingEvent}
+                initialData={editingEvent}
             />
         </div>
     );

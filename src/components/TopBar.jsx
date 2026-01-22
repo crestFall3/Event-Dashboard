@@ -3,13 +3,13 @@ import "./topbar.css";
 
 export default function TopBar() {
     const navigate = useNavigate();
-    const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { name: 'Ewa' };
-    
+    const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { name: 'User' };
+
     const handleLogout = () => {
         localStorage.removeItem("auth");
-        window.location.href = "/login";
-        navigate("/login", {replace: true});
-    }
+        localStorage.removeItem("userProfile");
+        navigate("/login", { replace: true });
+    };
 
     return (
         <header className="topbar">
