@@ -80,6 +80,14 @@ event-dashboard/
    npm install
    ```
 
+### Event Dashboard
+
+A web application for managing events, payments, and user profiles.
+
+## Demo
+
+<https://event-dashboard-nine.vercel.app/>
+
 ### Development
 
 Start the development server:
