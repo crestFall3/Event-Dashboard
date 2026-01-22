@@ -6,7 +6,7 @@ import Profile from "./pages/Profile";
 import Login from "./pages/Login";
 import Payments from "./pages/Payments";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Signup from "./pages/SignUp";
+import Signup from "./pages/Signup";
 
 function App() {
   return (
