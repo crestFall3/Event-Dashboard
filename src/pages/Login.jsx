@@ -28,6 +28,7 @@ export default function Login() {
 
     return (
         <div className="login-page">
+            <h1>EventDash</h1>
             <h2>Login</h2>
 
             <form onSubmit={handleLogin}>

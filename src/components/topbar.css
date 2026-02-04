@@ -12,6 +12,22 @@
   z-index: 50;
 }
 
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-right: 1rem;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
 .topbar h2 {
   font-size: 1.1rem;
   font-weight: 600;
@@ -28,6 +44,12 @@
   color: var(--text-muted);
   font-size: 0.85rem;
   font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.user-name:hover {
+  color: white;
 }
 
 .logout-btn {

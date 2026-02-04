@@ -1,4 +1,5 @@
-import { useState,useEffect } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useState, useEffect } from "react";
 import { events as initialEvents } from "../data/mockData";
 import EventModal from "../components/EventModal";
 import Table from "../components/Table";
@@ -42,37 +43,45 @@ export default function Events() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingEvent, setEditingEvent] = useState(null);
     const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
-  useEffect(() => {
-    // simulate API call
-    setTimeout(() => {
-      try {
-        setEvents(initialEvents); // normally fetched from backend
-      } catch (err){
-        setError("Failed to load events: " + err.message);
-      } finally {
-        setLoading(false);
-      }
-    }, 800);
-  }, []);
+    useEffect(() => {
+        // Load events from localStorage per user
+        try {
+            const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { email: 'default' };
+            const userKey = `events_${userProfile.email}`;
+            const savedEvents = localStorage.getItem(userKey);
+            if (savedEvents) {
+                setEvents(JSON.parse(savedEvents));
+            } else {
+                setEvents(initialEvents); // fallback to mockData
+            }
+        } catch (error) {
+            console.error("Error loading events from localStorage:", error);
+            setEvents(initialEvents);
+        } finally {
+            setLoading(false);
+        }
+    }, []);
 
-  if (loading) return <p className="text-muted">Loading events…</p>;
-  if (error) return <p style={{ color: "var(--danger)" }}>{error}</p>;
+    if (loading) return <p className="text-muted">Loading events…</p>;
 
     const handleSave = (eventData) => {
+        let updatedEvents;
         if (editingEvent) {
-            setEvents(
-                events.map((e) =>
-                    e.id === editingEvent.id ? { ...e, ...eventData } : e
-                )
+            updatedEvents = events.map((e) =>
+                e.id === editingEvent.id ? { ...e, ...eventData } : e
             );
         } else {
-            setEvents([
+            updatedEvents = [
                 ...events,
                 { ...eventData, id: Date.now() },
-            ]);
+            ];
         }
+        setEvents(updatedEvents);
+        // Save to localStorage per user
+        const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { email: 'default' };
+        const userKey = `events_${userProfile.email}`;
+        localStorage.setItem(userKey, JSON.stringify(updatedEvents));
         setEditingEvent(null);
     };
 
@@ -83,7 +92,12 @@ export default function Events() {
     }
 
     const handleDelete = (id) => {
-        setEvents(events.filter((e) => e.id !== id))
+        const updatedEvents = events.filter((e) => e.id !== id);
+        setEvents(updatedEvents);
+        // Save to localStorage per user
+        const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { email: 'default' };
+        const userKey = `events_${userProfile.email}`;
+        localStorage.setItem(userKey, JSON.stringify(updatedEvents));
     };
 
     return (

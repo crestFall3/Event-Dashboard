@@ -4,7 +4,7 @@ import Card from "../components/Cards";
 import "./dashboard.css"
 
 export default function Dashboard() {
-  const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { name: 'Ewa' };
+  const userProfile = JSON.parse(localStorage.getItem('userProfile')) || { name: 'User' };
   const [stats, setStats] = useState()
   const [activity, setActivity] = useState()
   const [loading, setLoading] = useState(true);

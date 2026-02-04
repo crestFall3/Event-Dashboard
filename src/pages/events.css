@@ -56,6 +56,12 @@ h1 {
   overflow: hidden;
 }
 
+@media (max-width: 767px) {
+  .events-table {
+    overflow-x: auto;
+  }
+}
+
 .events-table th {
   padding: 1rem;
   background: rgba(255, 255, 255, 0.03);

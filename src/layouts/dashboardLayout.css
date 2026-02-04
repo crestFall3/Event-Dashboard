@@ -7,7 +7,10 @@
   flex: 1;
   background: #0f0f0f;
   color: white;
+  margin-left: 0;
 }
+
+
 
 .dashboard-content {
   padding: 2rem;

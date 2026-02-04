@@ -65,7 +65,7 @@ export default function Signup() {
             <form onSubmit={handleSignup}>
                 <input
                     type="text"
-                    placeholder="What's your name?"
+                    placeholder="What's your username?"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required

@@ -1,28 +1,32 @@
-import {userProfile} from "../data/mockData.js";
+import { userProfile } from "../data/mockData.js";
 import { useState } from 'react';
 import "./profile.css"
 
 export default function Profile() {
-    const [profile, setProfile] = useState(userProfile)
-    const [isSaved, setIsSaved] = useState(false)
+  const [profile, setProfile] = useState(() => {
+    const savedProfile = localStorage.getItem('userProfile');
+    return savedProfile ? JSON.parse(savedProfile) : userProfile;
+  });
+  const [isSaved, setIsSaved] = useState(false)
 
-    const handleChange = (e) => {
-        const { name, value } = e.target
-        setProfile({...profile, [name]: value});
-        setIsSaved(false)
-    };
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setProfile({ ...profile, [name]: value });
+    setIsSaved(false)
+  };
 
-    const handleSave = () => {
-        // Save to localStorage
-        localStorage.setItem('userProfile', JSON.stringify(profile))
-        setIsSaved(true)
-        // Hide success message after 3 seconds
-        setTimeout(() => setIsSaved(false), 3000)
-    }
+  const handleSave = () => {
+    // Save to localStorage
+    localStorage.setItem('userProfile', JSON.stringify(profile))
+    setIsSaved(true)
 
-    return (
-        <div className="profile-container">
-           <h1>Profile</h1>
+    // Refresh the page to reflect changes across the app
+    window.location.reload()
+  }
+
+  return (
+    <div className="profile-container">
+      <h1>Profile</h1>
 
       <div className="profile-card">
         <form className="profile-form">
@@ -69,5 +73,5 @@ export default function Profile() {
         )}
       </div>
     </div>
-    )
+  )
 }
