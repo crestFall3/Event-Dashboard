@@ -2,6 +2,8 @@
 
 A modern, full-featured event management application built with React and Vite. This dashboard provides a comprehensive interface for managing events, tracking payments, and monitoring key metrics through an intuitive and responsive user interface.
 
+![Event Dashboard Screenshot](public/dashboard-screenshot.png)
+
 ## Features
 
 - **Authentication & Authorization**: Secure login system with protected routes to ensure only authenticated users can access the dashboard
